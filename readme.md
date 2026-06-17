@@ -14,7 +14,6 @@ composer --version
 
 ### 2. Install PHP
 - PHP comes bundled with XAMPP, so installing XAMPP covers PHP
-- If you need PHP separately, download from [windows.php.net](https://windows.php.net)
 - Verify:
 ```
 php --version
@@ -37,24 +36,24 @@ npm --version
 
 ## Step 2 — Create the Laravel Project
 
-Open Command Prompt and navigate to XAMPP's htdocs folder:
+Open Command Prompt and navigate into the `dashboard` folder inside htdocs:
 
 ```
-cd C:\xampp\htdocs
+cd C:\xampp\htdocs\dashboard
 ```
 
-Create the Laravel project inside a folder called **dashboard**:
+Create the Laravel project with the folder name **new**:
 
 ```
-composer create-project laravel/laravel dashboard
+composer create-project laravel/laravel new
 ```
 
-This creates: `C:\xampp\htdocs\dashboard\`
+This creates: `C:\xampp\htdocs\dashboard\new\`
 
 Navigate into the project:
 
 ```
-cd dashboard
+cd new
 ```
 
 Install Node dependencies (includes Vite):
@@ -67,7 +66,7 @@ npm install
 
 ## Step 3 — Configure the .env File
 
-Open the file `C:\xampp\htdocs\dashboard\.env` in a text editor (VS Code or Notepad).
+Open the file `C:\xampp\htdocs\dashboard\new\.env` in a text editor (VS Code or Notepad).
 
 Find the database section and **remove the default DB lines**, then replace with:
 
@@ -83,7 +82,7 @@ DB_PASSWORD=
 ### What each variable means:
 
 **DB_CONNECTION=mysql**
-The type of database driver Laravel will use. `mysql` means we are connecting to a MySQL database (which XAMPP provides). Other options would be `sqlite`, `pgsql`, or `sqlsrv`.
+The type of database driver Laravel will use. `mysql` means we are connecting to a MySQL database, which XAMPP provides. Other possible values would be `sqlite`, `pgsql`, or `sqlsrv`.
 
 **DB_HOST=127.0.0.1**
 The IP address of the machine where the database is running. `127.0.0.1` means localhost — the same computer you are working on. XAMPP's MySQL runs on this address by default.
@@ -117,10 +116,10 @@ DocumentRoot "C:/xampp/htdocs"
 <Directory "C:/xampp/htdocs">
 ```
 
-Change **both** to point to Laravel's public folder:
+Change **both** to point to your Laravel project's public folder:
 ```
-DocumentRoot "C:/xampp/htdocs/dashboard/public"
-<Directory "C:/xampp/htdocs/dashboard/public">
+DocumentRoot "C:/xampp/htdocs/dashboard/new/public"
+<Directory "C:/xampp/htdocs/dashboard/new/public">
 ```
 
 Save the file.
@@ -323,7 +322,7 @@ public function destroy($id)
 
 | Task | Command |
 |------|---------|
-| Create project | `composer create-project laravel/laravel dashboard` |
+| Create project | `composer create-project laravel/laravel new` |
 | Install npm deps | `npm install` |
 | Make model + migration + controller | `php artisan make:model Post -mcr` |
 | Run migrations | `php artisan migrate` |
